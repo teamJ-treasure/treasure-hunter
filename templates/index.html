@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>尋寶大作戰 - V1.0</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="game-shell">
+    <header class="top-bar pixel-panel">
+      <div class="brand">尋寶大作戰 <span class="badge">V1.0</span></div>
+      <div id="status-summary" class="status-summary">載入中...</div>
+      <div class="setup-controls">
+        <label for="player-count">人數：</label>
+        <select id="player-count">
+          <option value="2" selected>2 人</option>
+          <option value="3">3 人</option>
+          <option value="4">4 人</option>
+        </select>
+        <button id="btn-start-game" class="pixel-btn primary">開始新局</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="viewport-area pixel-panel">
+        <div id="three-canvas-host" class="three-host"></div>
+        <div id="banner-message" class="banner-message">準備開始冒險</div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="pixel-panel">
+          <h2>玩家計分板與順序</h2>
+          <div id="players-list" class="players-list"></div>
+        </div>
+
+        <div class="pixel-panel">
+          <h2>冒險紀錄</h2>
+          <div id="logs-list" class="logs-list"></div>
+        </div>
+      </aside>
+    </main>
+
+    <section id="defense-modal" class="defense-box pixel-panel hidden">
+      <h3>防禦卡判定</h3>
+      <p id="defense-prompt"></p>
+      <div class="btn-row">
+        <button id="btn-use-defense" class="pixel-btn warn">使用防禦卡抵擋</button>
+        <button id="btn-skip-defense" class="pixel-btn">不使用（承受偷竊）</button>
+      </div>
+    </section>
+
+    <footer class="action-dock pixel-panel">
+      <div class="turn-actions">
+        <button id="btn-draw-card" class="pixel-btn primary">1. 抽取卡牌</button>
+        <div id="steal-target-group" class="target-group hidden">
+          <label for="steal-target-select">偷竊目標：</label>
+          <select id="steal-target-select"></select>
+          <button id="btn-confirm-steal" class="pixel-btn warn">確認偷竊</button>
+          <button id="btn-cancel-steal" class="pixel-btn">取消</button>
+        </div>
+      </div>
+
+      <div class="hand-section">
+        <h3>目前行動玩家手牌（點擊效果牌使用）</h3>
+        <div id="hand-cards" class="hand-cards"></div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
